@@ -1,6 +1,7 @@
 """Shortest Path Blitz — fastest exact solver.
 
-Reads one case from /input/<id>.in, writes answers to /output/<id>.out.
+Reads one case from the input dir (MAKEFUN_INPUT_DIR, default /input),
+writes answers to the output dir (MAKEFUN_OUTPUT_DIR, default /output).
 Dijkstra (exact ints) once per distinct query source, stopping as soon as
 that source's targets are settled. Repeated (s, t) pairs are answered once.
 Distances use generation stamps so a new source never pays an O(N) reset.
@@ -16,8 +17,16 @@ DIAL_MAX_W = 8
 
 
 def main():
-    in_dir = sys.argv[1] if len(sys.argv) > 1 else "/input"
-    out_dir = sys.argv[2] if len(sys.argv) > 2 else "/output"
+    in_dir = (
+        sys.argv[1]
+        if len(sys.argv) > 1
+        else os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    )
+    out_dir = (
+        sys.argv[2]
+        if len(sys.argv) > 2
+        else os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    )
     name = os.listdir(in_dir)[0]
     with open(os.path.join(in_dir, name), "rb") as f:
         data = f.read()
